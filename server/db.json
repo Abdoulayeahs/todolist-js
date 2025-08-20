@@ -1,0 +1,166 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Jermaine Lynch",
+      "email": "Della_Tromp89@gmail.com",
+      "city": "New Angeline"
+    },
+    {
+      "id": 2,
+      "name": "Eduardo Jacobi DDS",
+      "email": "Herminia.Casper@yahoo.com",
+      "city": "Fort Oral"
+    },
+    {
+      "id": 3,
+      "name": "Ada Schiller",
+      "email": "Consuelo37@hotmail.com",
+      "city": "Port Clement"
+    },
+    {
+      "id": 4,
+      "name": "Douglas Kemmer",
+      "email": "Lonnie6@yahoo.com",
+      "city": "North Ethyl"
+    },
+    {
+      "id": 5,
+      "name": "Marlon Ullrich",
+      "email": "Lane_Rath@hotmail.com",
+      "city": "Allenhaven"
+    },
+    {
+      "id": 6,
+      "name": "Veronica Legros",
+      "email": "Reuben_Rice17@yahoo.com",
+      "city": "Lake Cristinashire"
+    },
+    {
+      "id": 7,
+      "name": "Terrence Gutmann",
+      "email": "Lauren_Sauer@hotmail.com",
+      "city": "Detroit"
+    },
+    {
+      "id": 8,
+      "name": "Jack Boehm",
+      "email": "Shyanne74@gmail.com",
+      "city": "West Furmanhaven"
+    },
+    {
+      "id": 9,
+      "name": "Dr. Roy VonRueden DVM",
+      "email": "Viviane.Gibson-Fritsch@gmail.com",
+      "city": "Fort Rasheed"
+    },
+    {
+      "id": 10,
+      "name": "Herbert Osinski",
+      "email": "Jolie5@yahoo.com",
+      "city": "Eleonorestad"
+    }
+  ],
+  "todos": [
+    {
+      "id": 1755702280822,
+      "title": "Speculum vitium depraedor celo vespillo.",
+      "completed": true
+    },
+    {
+      "id": 1755702280824,
+      "title": "Terreo stillicidium carus ulciscor vicissitudo.",
+      "completed": false
+    },
+    {
+      "id": 1755702280825,
+      "title": "Ambulo arbustum subvenio socius aeneus.",
+      "completed": true
+    },
+    {
+      "id": 1755702280826,
+      "title": "Depromo usque aro abundans vallum.",
+      "completed": false
+    },
+    {
+      "id": 1755702280827,
+      "title": "Pectus theologus minus aeternus acerbitas.",
+      "completed": true
+    },
+    {
+      "id": 1755702280828,
+      "title": "Voluptas conqueror tenuis aggredior vinculum.",
+      "completed": false
+    },
+    {
+      "id": 1755702280829,
+      "title": "Clibanus taedium contabesco baiulus confido.",
+      "completed": false
+    },
+    {
+      "id": 1755702280830,
+      "title": "Asper undique provident conduco acer.",
+      "completed": true
+    },
+    {
+      "id": 1755702280831,
+      "title": "Conduco minima appono vulgo pauper.",
+      "completed": true
+    },
+    {
+      "id": 1755702280832,
+      "title": "Suscipit decet adhaero ulciscor statua.",
+      "completed": true
+    },
+    {
+      "id": 1755702280833,
+      "title": "Aut repellendus crebro cauda amicitia.",
+      "completed": false
+    },
+    {
+      "id": 1755702280834,
+      "title": "Cohaero caput tandem aptus civitas.",
+      "completed": true
+    },
+    {
+      "id": 1755702280835,
+      "title": "Aestus pax territo vomer sint.",
+      "completed": false
+    },
+    {
+      "id": 1755702280836,
+      "title": "Cur occaecati animi ipsam illo.",
+      "completed": true
+    },
+    {
+      "id": 1755702280837,
+      "title": "Defaeco thymum vereor reiciendis vitium.",
+      "completed": false
+    },
+    {
+      "id": 1755702280838,
+      "title": "Summisse ea voluntarius tenus audio.",
+      "completed": false
+    },
+    {
+      "id": 1755702280839,
+      "title": "Quisquam surgo amita natus comitatus.",
+      "completed": true
+    },
+    {
+      "id": 1755702280840,
+      "title": "Aggero degero approbo suasoria depopulo.",
+      "completed": true
+    },
+    {
+      "id": 1755702280841,
+      "title": "Caveo cras via tremo uredo.",
+      "completed": false
+    },
+    {
+      "id": 1755702280842,
+      "title": "Crapula arcus antiquus verto voluptates.",
+      "completed": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+@import "../../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+
+
+.hide-completed .is-completed, .hide-todo .todo:not(.is-completed) {
+    display: none !important;
+}
