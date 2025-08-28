@@ -1,4 +1,6 @@
+import { CURRENT_PAGINATION, DEFAULT_PAGINATION, fetchJSON, loadTodos, URL } from "../functions/api.js"
 import { createElement } from "../functions/dom.js"
+import { PaginationLinks } from "./pagination.js"
 
 /**
  * @typedef {object} Todo
@@ -12,6 +14,7 @@ export class todoList {
      * @type {Todo[]}
      */
     #todos = []
+    #todosFilterUrl 
 
     /**
      * @type {HTMLUListElement}
@@ -22,7 +25,13 @@ export class todoList {
      * @param {Todo[]}
      */
     constructor(todos){
-        this.#todos = todos
+        // On verifie si l'objet todos de type pagination ou non puis on recupere le tabelau coontenant les taches
+        if(todos.data){
+            this.#todos = todos.data
+        }
+        else{
+            this.#todos = todos
+        }
     }
 
     /**
@@ -41,9 +50,13 @@ export class todoList {
                     <button type="button" class="btn btn-outline-primary" data-filter="todo">A faire</button>
                     <button type="button" class="btn btn-outline-primary" data-filter="done">Faites</button>
                 </div>
-                <ul class="list-group">
-                </ul>
+                    <ul class="list-group">
+                    </ul>
             </main>
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-end" id="pagination">
+                    </ul>
+                </nav>
         `
         this.#listElement = element.querySelector(".list-group")
         for(let todo of this.#todos){
@@ -68,36 +81,53 @@ export class todoList {
             return
         }
         const todo = {
-            id: Date.now(),
+            id: `${Date.now()}`,
             title: title,
             completed: false
         }
         const item = new todoListItem(todo)
-        this.#listElement.prepend(item.element)
+        this.#addTodo(todo)
+        // this.#listElement.prepend(item.element)
         form.reset()
+    }
+
+    async #addTodo(todo){
+        const res = await fetchJSON(`${URL}`,{}, {
+            method: 'POST',
+            body: JSON.stringify(todo)
+        });
     }
 
     /**
      * 
      * @param {PointerEvent} event 
      */
-    #toggleFilter (event){
+   async  #toggleFilter (event){
         event.preventDefault()
         const filter = event.currentTarget.getAttribute("data-filter")
         event.currentTarget.parentElement.querySelector(".active").classList.remove('active')
         event.currentTarget.classList.add("active")
 
         if(filter === 'todo'){
-            this.#listElement.classList.add("hide-completed")
-            this.#listElement.classList.remove("hide-todo")
+            // this.#listElement.classList.add("hide-completed")
+            // this.#listElement.classList.remove("hide-todo")
+
+           const url = `${URL}?completed=false`
+            loadTodos(url)
+
         }
         else if(filter === 'done'){
-            this.#listElement.classList.add("hide-todo")
-            this.#listElement.classList.remove("hide-completed")
+            // this.#listElement.classList.add("hide-todo")
+            // this.#listElement.classList.remove("hide-completed")
+
+            const url = `${URL}?completed=true`
+            loadTodos(url)
         }
         else{
-            this.#listElement.classList.remove("hide-todo")
-            this.#listElement.classList.remove("hide-completed")
+            // this.#listElement.classList.remove("hide-todo")
+            // this.#listElement.classList.remove("hide-completed")
+
+            loadTodos(URL, DEFAULT_PAGINATION)
         }
     }
 }
@@ -109,6 +139,8 @@ class todoListItem {
      * @type {HTMLElement}
      */
     #element 
+    #todo_id 
+    #todo_title
 
     /**
      * 
@@ -116,6 +148,8 @@ class todoListItem {
      */
     constructor(todo){
         const id = `todo-${todo.id}`
+        this.#todo_id = todo.id
+        this.#todo_title = todo.title
 
         const li = createElement("li", {
             class: "todo list-group-item d-flex align-items-center"
@@ -146,7 +180,8 @@ class todoListItem {
         this.toggle(checkbox)
 
         button.addEventListener("click", (event) => this.remove(event))
-        checkbox.addEventListener("change", (event) => this.toggle(event.currentTarget))
+        // checkbox.addEventListener("change", (event) => this.toggle(event.currentTarget))
+        checkbox.addEventListener("change", (event) => this.updateTodoStatus(this.#todo_id, event.currentTarget.checked))
 
     }
 
@@ -162,9 +197,16 @@ class todoListItem {
      * 
      * @param {PointerEvent} event 
      */
-    remove(event){
+    async remove(event){
         event.preventDefault()
-        this.#element.remove()
+        try{
+            console.log(this.#todo_id)
+            const delelte = await fetchJSON(`${URL}/${this.#todo_id}`,{}, { method: 'DELETE'})
+        } 
+        catch(e){
+            console.log("Error: ", e)
+        }
+        // this.#element.remove()
     }
 
     /**
@@ -180,4 +222,24 @@ class todoListItem {
             this.#element.classList.remove('is-completed')
         }
     }
+    
+    /**
+     * 
+     * @param {timestamp} id 
+     * @param {boolean} completed 
+     */
+    async updateTodoStatus(id, completed) {   
+        const res = await fetchJSON(`${URL}/${this.#todo_id}`, CURRENT_PAGINATION, {
+            method: 'PATCH',
+            body: JSON.stringify({ completed })
+        });
+        console.log(res)
+        if (res) {
+            const r = await fetchJSON(`${URL}`)
+            console.log(`La tache ${id} a ete mis à jour a ${completed}`);
+        } else {
+            console.error("Erreur lors de la mise à jour");
+        }
+    }
+
 }
