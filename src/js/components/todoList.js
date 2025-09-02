@@ -1,4 +1,4 @@
-import { CURRENT_PAGINATION, DEFAULT_PAGINATION, fetchJSON, loadTodos, URL } from "../functions/api.js"
+import { CURRENT_PAGINATION, CURRENT_URL, DEFAULT_PAGINATION, fetchJSON, loadTodos, URL } from "../functions/api.js"
 import { createElement } from "../functions/dom.js"
 import { PaginationLinks } from "./pagination.js"
 
@@ -45,7 +45,7 @@ export class todoList {
                 <button class="btn btn-primary">Ajouter</button>
             </form>
             <main>
-                <div class="btn-group mb-4 filter" role="group">
+                <div class="btn-group mb-4 filter" role="group" id="filter">
                     <button type="button" class="btn btn-outline-primary active" data-filter="all">Toutes</button>
                     <button type="button" class="btn btn-outline-primary" data-filter="todo">A faire</button>
                     <button type="button" class="btn btn-outline-primary" data-filter="done">Faites</button>
@@ -105,8 +105,9 @@ export class todoList {
    async  #toggleFilter (event){
         event.preventDefault()
         const filter = event.currentTarget.getAttribute("data-filter")
-        event.currentTarget.parentElement.querySelector(".active").classList.remove('active')
-        event.currentTarget.classList.add("active")
+        // event.currentTarget.parentElement.querySelector(".active").classList.remove('active')
+        // event.currentTarget.classList.add("active")
+
 
         if(filter === 'todo'){
             // this.#listElement.classList.add("hide-completed")
@@ -129,6 +130,26 @@ export class todoList {
 
             loadTodos(URL, DEFAULT_PAGINATION)
         }
+    }
+
+    filter(CurrentUrl){
+        const filter = document.querySelectorAll(".btn-group button").forEach(button => {
+            const active = button.classList.contains("active")
+            if(active){
+                button.classList.remove("active")
+            }
+            if(button.getAttribute("data-filter") === "all" && !CurrentUrl.includes('completed')){
+                button.classList.add('active')
+
+            }
+            if(button.getAttribute("data-filter") === "done" && CurrentUrl.includes('completed=true')){
+                button.classList.add('active')
+
+            }
+            if(button.getAttribute("data-filter") === "todo" && CurrentUrl.includes('completed=false')){
+                button.classList.add('active')
+            }
+        })
     }
 }
 

@@ -6,6 +6,7 @@ const per_page = 5
 
 const sort = `_sort=-id` // trier par ordre decroissant (_sort=id pour croissant)
 export const URL = `http://localhost:3000/todos`
+export let CURRENT_URL = ''
 export let CURRENT_PAGINATION = {}
 export const DEFAULT_PAGINATION = { page: page, per_page: per_page}
 
@@ -37,6 +38,7 @@ export async function fetchJSON(url, pagination = {}, options = {}) {
         // data.url = response.url;
         // return data
 
+        CURRENT_URL = response.url
         return response.json()
     }
     throw new Error('Erreur serveur', {cause: response})
@@ -50,5 +52,6 @@ export  async function loadTodos(url, paginate = {}){
         list.appendTo(todosList)
 
         const pagination = links.generateLinks(todos)
+        list.filter(CURRENT_URL)
         CURRENT_PAGINATION = links.getPagination
     }
